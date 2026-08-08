@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OHS Football League — M10 Edition</title>
+<meta name="description" content="OHS Football League — fixtures, results, teams, players, cups, awards, statistics and news.">
+<style>
+:root{
+ --bg:#050914;--bg2:#081326;--panel:#0a172b;--panel2:#0e203a;--line:#1c3556;
+ --text:#f4f8ff;--muted:#8ea2bf;--blue:#4db7ff;--blue2:#8ad5ff;--gold:#ffd166;
+ --danger:#ff6b7a;--success:#63e6a5;--shadow:0 22px 70px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:
+radial-gradient(circle at 80% 0,rgba(46,132,210,.18),transparent 28%),
+radial-gradient(circle at 10% 30%,rgba(255,209,102,.07),transparent 24%),var(--bg);
+color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:url("https://upload.wikimedia.org/wikipedia/commons/3/3e/Messi_with_Neymar_Junior_the_Future_of_Brazil.jpg");background-size:cover;background-position:center 22%;background-repeat:no-repeat;filter:saturate(.9) contrast(1.05);opacity:.24}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,8,18,.78),rgba(3,8,18,.9) 55%,rgba(3,8,18,.96));pointer-events:none}
+
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+a{color:inherit}.container{width:min(1200px,92%);margin:auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(5,9,20,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:950;letter-spacing:.5px}
+.crest{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--blue),#2468ff);
+display:grid;place-items:center;color:#04101e;font-weight:1000;box-shadow:0 10px 30px rgba(77,183,255,.22);overflow:hidden}
+.crest img,.logo img,.avatar img{width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.site-nav{display:flex;gap:4px;flex-wrap:wrap}.site-nav a{padding:9px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:800}
+.site-nav a:hover,.site-nav a.active{background:var(--panel2);color:var(--text)}
+.mobile-nav{display:none}.mobile-nav select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+.page{display:none}.page.active{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{padding:52px 0 28px}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}
+.hero-main,.hero-side,.card,.admin-card{background:linear-gradient(180deg,rgba(14,32,58,.97),rgba(7,18,34,.97));
+border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.hero-main{padding:40px;min-height:370px;position:relative;overflow:hidden}.hero-main:after{content:"M10";position:absolute;right:-22px;bottom:-70px;font-size:250px;font-weight:1000;color:var(--blue);opacity:.035}
+.eyebrow{color:var(--blue2);font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:11px}
+.hero h1{font-size:clamp(42px,7vw,78px);line-height:.94;margin:13px 0}.hero p{color:var(--muted);max-width:650px;font-size:17px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 15px;border-radius:11px;font-weight:850}
+.btn:hover{transform:translateY(-1px)}.btn.primary{background:var(--blue);color:#04101e;border-color:var(--blue)}.btn.gold{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.btn.danger{background:rgba(255,107,122,.1);border-color:rgba(255,107,122,.35);color:#ffb4bd}.btn.small{padding:7px 10px;font-size:12px}
+.hero-side{padding:21px}.match{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+.team-mini{display:flex;align-items:center;gap:9px}.badge{width:34px;height:34px;border-radius:9px;background:#122944;display:grid;place-items:center;font-weight:950;overflow:hidden}
+.section{padding:28px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:16px}.section h2{font-size:29px;margin:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:19px}.stat b{display:block;font-size:31px;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.team-card,.player-card,.news-card{padding:19px}
+.team-head,.player-head{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,#18385d,#0b1c32);display:grid;place-items:center;font-weight:1000;border:1px solid var(--line);overflow:hidden}
+.avatar{width:42px;height:42px;border-radius:12px;background:#183452;display:grid;place-items:center;font-weight:950;overflow:hidden}
+.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#123150;color:#a9e2ff;font-size:10px;font-weight:900}
+.muted{color:var(--muted)}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:690px}
+.table th,.table td{padding:12px;border-bottom:1px solid var(--line);text-align:center}.table th{color:var(--muted);font-size:11px;text-transform:uppercase}.table th:first-child,.table td:first-child{text-align:left}
+.rank{width:31px;display:inline-grid;place-items:center;height:26px;border-radius:8px;background:#112945}.fixtures{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.fixture{padding:17px}.fixture-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.fixture-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:15px}.fixture-team{text-align:center}.fixture-team b{display:block;margin-top:6px}.score{font-size:18px;font-weight:950}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.news-card{min-height:190px}.news-card .date{color:var(--blue2);font-size:11px;font-weight:850}
+.search{display:flex;gap:8px;flex-wrap:wrap}.search input,.search select,.form input,.form select,.form textarea{
+width:100%;background:#06111f;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}.search input{max-width:350px}
+.form{display:grid;gap:10px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.form label{font-size:11px;color:var(--muted);font-weight:800}.form textarea{min-height:100px;resize:vertical}
+.page-hero{padding:34px 0 10px}.page-hero .card{padding:26px}.page-hero h1{margin:6px 0;font-size:clamp(32px,5vw,52px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tab{padding:9px 11px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:10px;font-weight:850}
+.tab.active{background:var(--blue);color:#04101e}.admin-panel{display:none}.admin-panel.active{display:block}
+.admin-shell{display:grid;gap:16px}.admin-top{display:flex;justify-content:space-between;gap:14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#102b4b,#09172a)}
+.admin-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.admin-kpi{padding:17px;border:1px solid var(--line);border-radius:15px;background:#071522}
+.admin-kpi .label{font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:900}.admin-kpi .value{display:block;font-size:29px;font-weight:950;margin-top:5px}
+.admin-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}.admin-card{padding:18px}.admin-card h3,.admin-card h4{margin:0 0 4px}.admin-activity{display:grid;gap:6px}.activity{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.quick{padding:11px;text-align:left;border:1px solid var(--line);border-radius:10px;background:#0a1a2e;color:var(--text);font-weight:800}
+.list{display:grid;gap:8px;margin-top:13px}.list-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#071522}
+.row-actions{display:flex;gap:5px}.empty{text-align:center;padding:30px;color:var(--muted)}.hidden{display:none!important}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.profile{padding:24px}.profile-hero{display:flex;align-items:center;gap:16px}.profile-photo{width:90px;height:90px;border-radius:22px;background:#17385d;overflow:hidden;display:grid;place-items:center;font-size:28px;font-weight:1000}
+.award-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.award{padding:20px;text-align:center}.award-icon{font-size:35px}.filterbar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:9px;margin-bottom:15px}
+.cup-card{padding:19px}.bracket{display:grid;gap:10px}.round{border:1px solid var(--line);border-radius:14px;padding:13px;background:#071522}.round h4{margin:0 0 8px;color:var(--gold)}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding:28px 0;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}.modal.show{display:flex}.modal-box{width:min(650px,100%);max-height:90vh;overflow:auto;background:#071522;border:1px solid var(--line);border-radius:20px;padding:20px}
+.modal-head{display:flex;justify-content:space-between;align-items:center}.toast{position:fixed;right:18px;bottom:18px;background:#102b45;border:1px solid #2c5378;padding:11px 14px;border-radius:11px;display:none;z-index:120}.toast.show{display:block}
+.lock{padding:22px;border:1px solid var(--line);border-radius:16px;background:#071522}.security-note{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:900px){.site-nav{display:none}.mobile-nav{display:block}.hero-grid,.cards,.news-grid,.award-grid,.admin-layout,.detail-grid{grid-template-columns:1fr}.grid4,.admin-overview{grid-template-columns:repeat(2,1fr)}.fixtures{grid-template-columns:1fr}.filterbar{grid-template-columns:1fr}.hero-main{padding:28px}}
+@media(max-width:540px){.grid4,.admin-overview{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.admin-top{flex-direction:column}.hero h1{font-size:48px}.brand span:last-child{max-width:180px}}
+.check{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:700}.check input{width:auto}.codebox{white-space:pre-wrap;background:#020811;border:1px solid var(--line);padding:12px;border-radius:12px;color:var(--blue2);font-size:12px;overflow:auto}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container nav">
+<a class="brand" href="#home" onclick="go('home');return false"><span class="crest" id="leagueCrest">M10</span><span id="leagueName">OHS FOOTBALL LEAGUE</span></a>
+<nav class="site-nav">
+<a href="#home" data-page="home">Home</a><a href="#standings" data-page="standings">Standings</a><a href="#matches" data-page="matches">Matches</a>
+<a href="#teams" data-page="teams">Teams</a><a href="#players" data-page="players">Players</a><a href="#cups" data-page="cups">Cups</a>
+<a href="#awards" data-page="awards">Awards</a><a href="#news" data-page="news">News</a><a href="#admin" data-page="admin">Admin</a>
+</nav>
+<div class="mobile-nav"><select id="mobileNav"><option value="home">Home</option><option value="standings">Standings</option><option value="matches">Matches</option><option value="teams">Teams</option><option value="players">Players</option><option value="cups">Cups</option><option value="awards">Awards</option><option value="news">News</option><option value="admin">Admin</option></select></div>
+</div></header>
+
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="container hero-grid">
+<div class="hero-main"><div class="eyebrow">OHS Football League • M10 Edition</div><h1>The beautiful game, with a maestro's touch.</h1>
+<p>A futuristic league hub inspired by the precision, creativity and iconic football aesthetic of the number 10. Follow every team, player, fixture, cup and award.</p>
+<div class="actions"><button class="btn primary" onclick="go('standings')">View standings</button><button class="btn gold" onclick="go('cups')">Explore cups</button><button class="btn" onclick="go('players')">Player stats</button></div></div>
+<aside class="hero-side"><div class="eyebrow">Next matches</div><div id="heroMatches"></div></aside>
+</div></div>
+<div class="section"><div class="container grid4" id="homeStats"></div></div>
+<div class="section"><div class="container"><div class="section-head"><div><div class="eyebrow">The maestro zone</div><h2>Featured leaders</h2></div></div><div class="cards" id="featuredPlayers"></div></div></div>
+</section>
+
+<section id="standings" class="page"><div class="page-hero"><div class="container"><div class="card"><div class="eyebrow">League table</div><h1>Standings</h1><p class="muted">Points, form, goals and goal difference at a glance.</p></div></div></div>
+<div class="section"><div class="container"><div class="card table-wrap"><table class="table"><thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Form</th></tr></thead><tbody id="standingsBody"></tbody></table></div></div></div></section>
+
+<section id="matches" class="page"><div class="page-hero"><div class="container"><div class="card"><div class="eyebrow">Match centre</div><h1>Fixtures & Results</h1><p class="muted">Search by team, filter results or upcoming fixtures.</p></div></div></div>
+<div class="section"><div class="container"><div class="filterbar"><input id="matchSearch" placeholder="Search teams..."><select id="matchStatus"><option value="all">All matches</option><option value="upcoming">Upcoming</option><option value="played">Results</option></select><select id="matchTeam"><option value="all">All teams</option></select></div><div id="fixtures" class="fixtures"></div></div></div></section>
+
+<section id="teams" class="page"><div class="page-hero"><div class="container"><div class="card"><div class="eyebrow">Clubs</div><h1>Teams</h1><p class="muted">Open a club to see its profile, squad, fixtures and performance.</p></div></div></div>
+<div class="section"><div class="container"><div class="search"><input id="teamSearch" placeholder="Search clubs..."></div><div id="teamsGrid" class="cards" style="margin-top:15px"></div></div></div></section>
+
+<section id="players" class="page"><div class="page-hero"><div class="container"><div class="card"><div class="eyebrow">Squads & statistics</div><h1>Players</h1><p class="muted">Profiles, photos, positions, goals, assists and appearances.</p></div></div></div>
+<div class="section"><div class="container"><div class="filterbar"><input id="playerSearch" placeholder="Search player..."><select id="playerTeamFilter"><option value="all">All teams</option></select><select id="playerPosFilter"><option value="all">All positions</option><option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Forward</option></select></div><div id="playersGrid" class="cards"></div></div></div></section>
+
+<section id="cups" class="page"><div class="page-hero"><div class="container"><div class="card"><div class="eyebrow">Knockout football</div><h1>Tournaments & Cups</h1><p class="muted">Run separate competitions alongside the league season.</p></div></div></div>
+<div class="section"><div class="container"><div id="cupsGrid" class="cards"></div></div></div></section>
+
+<section id="awards" class="page"><div class="page-hero"><div class="container"><div class="card"><div class="eyebrow">Individual honours</div><h1>Awards & Golden Boot</h1><p class="muted">Celebrate the players making the biggest impact.</p></div></div></div>
+<div class="section"><div class="container"><div class="award-grid" id="awardsGrid"></div><div class="section"><div class="section-head"><div><div class="eyebrow">Scoring chart</div><h2>Golden Boot</h2></div></div><div class="card table-wrap"><table class="table"><thead><tr><th>Player</th><th>Team</th><th>Apps</th><th>Goals</th><th>Assists</th></tr></thead><tbody id="scorersBody"></tbody></table></div></div></div></div></section>
+
+<section id="news" class="page"><div class="page-hero"><div class="container"><div class="card"><div class="eyebrow">Latest updates</div><h1>League News</h1><p class="muted">Match reports, announcements and stories from the competition.</p></div></div></div>
+<div class="section"><div class="container"><div class="search"><input id="newsSearch" placeholder="Search news..."></div><div id="newsGrid" class="news-grid" style="margin-top:15px"></div></div></div></section>
+
+<section id="admin" class="page"><div class="page-hero"><div class="container"><div class="card"><div class="eyebrow">Private control centre</div><h1>League Admin</h1><p class="muted">Manage the public website without exposing the control tools to ordinary visitors.</p></div></div></div>
+<div class="section"><div class="container"><div class="card" style="padding:20px"><div id="adminLogin"></div><div id="adminApp" class="hidden"></div></div></div></div></section>
+
+<section id="teamPage" class="page"><div class="section"><div class="container" id="teamPageContent"></div></div></section>
+<section id="playerPage" class="page"><div class="section"><div class="container" id="playerPageContent"></div></div></section>
+</main>
+<footer class="footer"><div class="container">© 2026 OHS Football League • M10 Edition • Built for teams, players and fans.</div></footer>
+<div id="modal" class="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">Details</h3><button class="btn small" onclick="closeModal()">Close</button></div><div id="modalBody"></div></div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const KEY='ohs-league-pro-v3';
+const SESSION='ohs-admin-session-v3';
+const initial={
+ settings:{leagueName:'OHS FOOTBALL LEAGUE',leagueLogo:'',adminHash:'',adminSalt:'',setupComplete:false,onlineUrl:'',onlineKey:'',onlineAuto:false},
+ teams:[
+  {id:1,name:'OHS United',code:'OHU',manager:'Coach Paulus',venue:'OHS Main Field',logo:''},
+  {id:2,name:'OHS City',code:'OHC',manager:'Coach David',venue:'City Sports Ground',logo:''},
+  {id:3,name:'OHS Stars',code:'OHS',manager:'Coach Simon',venue:'Stars Arena',logo:''},
+  {id:4,name:'OHS Warriors',code:'OHW',manager:'Coach Petrus',venue:'Warriors Field',logo:''}
+ ],
+ players:[
+  {id:1,name:'Daniel Shilongo',teamId:1,pos:'Forward',number:9,apps:5,goals:7,assists:3,cards:0,photo:''},
+  {id:2,name:'Michael Nangolo',teamId:2,pos:'Forward',number:10,apps:5,goals:5,assists:2,cards:1,photo:''},
+  {id:3,name:'Peter Amadhila',teamId:3,pos:'Midfielder',number:8,apps:4,goals:4,assists:4,cards:1,photo:''},
+  {id:4,name:'Lucas Ndeitunga',teamId:4,pos:'Forward',number:11,apps:4,goals:3,assists:1,cards:0,photo:''},
+  {id:5,name:'Simon Uusiku',teamId:1,pos:'Midfielder',number:7,apps:5,goals:2,assists:3,cards:1,photo:''},
+  {id:6,name:'Junior Shapwa',teamId:2,pos:'Defender',number:4,apps:5,goals:1,assists:0,cards:2,photo:''}
+ ],
+ matches:[
+  {id:1,date:'2026-08-01',home:1,away:2,hs:3,as:1,venue:'OHS Main Field'},
+  {id:2,date:'2026-08-02',home:3,away:4,hs:2,as:2,venue:'Stars Arena'},
+  {id:3,date:'2026-08-09',home:2,away:3,hs:null,as:null,venue:'City Sports Ground'},
+  {id:4,date:'2026-08-10',home:4,away:1,hs:null,as:null,venue:'Warriors Field'}
+ ],
+ news:[
+  {id:1,title:'Season 2026 is underway',text:'The OHS Football League season has kicked off. Follow results, squads and standings here throughout the campaign.',date:'2026-08-08',image:''},
+  {id:2,title:'Golden Boot race heats up',text:'Daniel Shilongo leads the scoring chart after the opening round.',date:'2026-08-07',image:''}
+ ],
+ cups:[
+  {id:1,name:'OHS Champions Cup',season:'2026',status:'Quarter-finals',champion:'',teams:[1,2,3,4],
+   rounds:[
+    {name:'Quarter-finals',games:[{home:1,away:4,hs:null,as:null},{home:2,away:3,hs:null,as:null}]},
+    {name:'Final',games:[]}
+   ]}
+ ],
+ awards:{playerOfMonth:1,youngPlayer:2,playmaker:3}
+};
+let db=loadDB();
+
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function loadDB(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved){return Object.assign(clone(initial),saved,{settings:Object.assign(clone(initial.settings),saved.settings)})}
+ }catch(e){}
+ return clone(initial);
+}
+function cloudPayload(){const x=clone(db);if(x.settings){delete x.settings.adminHash;delete x.settings.adminSalt}return x;}
+function onlineConfigured(){return !!(db.settings.onlineUrl&&db.settings.onlineKey)}
+async function syncToCloud(showToast=true){if(!onlineConfigured())return false;try{const url=db.settings.onlineUrl.replace(/\/$/,'')+'/rest/v1/league_data';const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','apikey':db.settings.onlineKey,'Authorization':'Bearer '+db.settings.onlineKey,'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:1,data:cloudPayload(),updated_at:new Date().toISOString()})});if(!res.ok)throw new Error(await res.text());localStorage.setItem('ohs-last-online-sync',new Date().toISOString());if(showToast)toast('Saved online ✓');return true}catch(err){console.error('Online sync failed',err);if(showToast)toast('Local save OK — online save failed');return false}}
+async function loadFromCloud(){if(!onlineConfigured())return toast('Add your online database URL and key first');try{const url=db.settings.onlineUrl.replace(/\/$/,'')+'/rest/v1/league_data?id=eq.1&select=data,updated_at';const res=await fetch(url,{headers:{'apikey':db.settings.onlineKey,'Authorization':'Bearer '+db.settings.onlineKey}});if(!res.ok)throw new Error(await res.text());const rows=await res.json();if(!rows.length)return toast('No online league data found yet');const auth={adminHash:db.settings.adminHash,adminSalt:db.settings.adminSalt,setupComplete:db.settings.setupComplete};db=Object.assign(clone(initial),rows[0].data,{settings:Object.assign(clone(initial.settings),rows[0].data.settings,auth,{onlineUrl:db.settings.onlineUrl,onlineKey:db.settings.onlineKey,onlineAuto:db.settings.onlineAuto})});localStorage.setItem(KEY,JSON.stringify(db));renderAll();toast('Online data loaded ✓')}catch(err){console.error('Online load failed',err);toast('Could not load online data')}}
+function saveDB(message='Saved',sync=true){localStorage.setItem(KEY,JSON.stringify(db));renderAll();if(message)toast(message);if(sync&&db.settings.onlineAuto)syncToCloud(false)}
+function team(id){return db.teams.find(t=>+t.id===+id)||{name:'Unknown',code:'?',logo:''}}
+function player(id){return db.players.find(p=>+p.id===+id)}
+function fmtDate(d){return d?new Date(d+'T00:00:00').toLocaleDateString(undefined,{day:'2-digit',month:'short',year:'numeric'}):'TBC'}
+function nextId(arr){return arr.length?Math.max(...arr.map(x=>+x.id||0))+1:1}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>x.classList.remove('show'),1800)}
+function img(src,cls=''){return src?`<img class="${cls}" src="${src}" alt="" loading="lazy">`:''}
+function readImage(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+
+function standings(){
+ return db.teams.map(t=>{
+  let s={id:t.id,name:t.name,p:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0,form:[]};
+  db.matches.filter(m=>m.hs!==null&&m.as!==null&&(m.home==t.id||m.away==t.id)).sort((a,b)=>a.date.localeCompare(b.date)).forEach(m=>{
+   const home=m.home==t.id,h=+m.hs,a=+m.as,gf=home?h:a,ga=home?a:h;s.p++;s.gf+=gf;s.ga+=ga;
+   if(gf>ga){s.w++;s.pts+=3;s.form.push('W')}else if(gf===ga){s.d++;s.pts++;s.form.push('D')}else{s.l++;s.form.push('L')}
+  });s.gd=s.gf-s.ga;return s
+ }).sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf||a.name.localeCompare(b.name));
+}
+function go(page){
+ const valid=['home','standings','matches','teams','players','cups','awards','news','admin','teamPage','playerPage'];
+ if(!valid.includes(page))page='home';
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(page)?.classList.add('active');
+ document.querySelectorAll('.site-nav a[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===page));
+ const m=document.getElementById('mobileNav');if(m&&['home','standings','matches','teams','players','cups','awards','news','admin'].includes(page))m.value=page;
+ if(['teamPage','playerPage'].includes(page))history.replaceState(null,'','#'+page);
+ else history.replaceState(null,'','#'+page);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function initNav(){
+ document.querySelectorAll('.site-nav a[data-page]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.page)});
+ document.getElementById('mobileNav').onchange=e=>go(e.target.value);
+ const h=location.hash.slice(1);go(['teamPage','playerPage'].includes(h)?'home':h||'home');
+}
+
+function renderBranding(){
+ const name=db.settings.leagueName||'OHS FOOTBALL LEAGUE';document.title=name+' — M10 Edition';
+ document.getElementById('leagueName').textContent=name;
+ document.getElementById('leagueCrest').innerHTML=db.settings.leagueLogo?img(db.settings.leagueLogo):'M10';
+}
+
+function renderHero(){
+ const ms=db.matches.filter(m=>m.hs===null||m.as===null).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+ document.getElementById('heroMatches').innerHTML=ms.length?ms.map(m=>`<div class="match"><div>
+ <div class="team-mini"><span class="badge">${team(m.home).logo?img(team(m.home).logo):team(m.home).code.slice(0,2)}</span>${team(m.home).name}</div>
+ <div class="team-mini" style="margin-top:7px"><span class="badge">${team(m.away).logo?img(team(m.away).logo):team(m.away).code.slice(0,2)}</span>${team(m.away).name}</div>
+ </div><div class="muted">${fmtDate(m.date)}</div></div>`).join(''):'<div class="empty">No upcoming fixtures.</div>';
+}
+function renderHome(){
+ const s=standings(),played=db.matches.filter(m=>m.hs!==null&&m.as!==null).length,goals=db.matches.reduce((n,m)=>n+(m.hs==null?0:+m.hs)+(m.as==null?0:+m.as),0);
+ document.getElementById('homeStats').innerHTML=[['Teams',db.teams.length],['Players',db.players.length],['Matches played',played],['Goals',goals]].map(x=>`<div class="card stat"><span class="muted">${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ const top=[...db.players].sort((a,b)=>(b.goals||0)-(a.goals||0)).slice(0,3);
+ document.getElementById('featuredPlayers').innerHTML=top.map(p=>`<div class="card player-card"><div class="player-head"><div class="avatar">${p.photo?img(p.photo):p.number}</div><div><h3>${p.name}</h3><span class="pill">${p.pos}</span></div></div><p class="muted">${team(p.teamId).name}</p><div class="grid4" style="grid-template-columns:repeat(3,1fr);margin-top:12px"><div><span class="muted">Apps</span><b>${p.apps||0}</b></div><div><span class="muted">Goals</span><b>${p.goals||0}</b></div><div><span class="muted">Assists</span><b>${p.assists||0}</b></div></div><button class="btn small" style="margin-top:12px" onclick="showPlayer(${p.id})">Profile</button></div>`).join('');
+}
+function renderStandings(){
+ document.getElementById('standingsBody').innerHTML=standings().map((s,i)=>`<tr><td><span class="rank">${i+1}</span> <b>${s.name}</b></td><td>${s.p}</td><td>${s.w}</td><td>${s.d}</td><td>${s.l}</td><td>${s.gf}</td><td>${s.ga}</td><td>${s.gd>0?'+':''}${s.gd}</td><td><b>${s.pts}</b></td><td>${s.form.slice(-5).map(f=>`<span class="pill" style="margin:1px">${f}</span>`).join('')||'—'}</td></tr>`).join('')||'<tr><td colspan="10" class="empty">No teams yet.</td></tr>';
+}
+function renderMatchFilters(){
+ const teamOpts='<option value="all">All teams</option>'+db.teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+ document.getElementById('matchTeam').innerHTML=teamOpts;document.getElementById('playerTeamFilter').innerHTML=teamOpts;
+}
+function renderMatches(){
+ const q=(document.getElementById('matchSearch')?.value||'').toLowerCase(),status=document.getElementById('matchStatus')?.value||'all',tid=document.getElementById('matchTeam')?.value||'all';
+ let a=db.matches.filter(m=>(team(m.home).name+' '+team(m.away).name).toLowerCase().includes(q));
+ if(status==='upcoming')a=a.filter(m=>m.hs===null||m.as===null);if(status==='played')a=a.filter(m=>m.hs!==null&&m.as!==null);
+ if(tid!=='all')a=a.filter(m=>m.home==tid||m.away==tid);a.sort((x,y)=>x.date.localeCompare(y.date));
+ document.getElementById('fixtures').innerHTML=a.map(m=>`<div class="card fixture"><div class="fixture-top"><span>${m.hs===null||m.as===null?'UPCOMING':'FINAL'}</span><span>${fmtDate(m.date)} • ${m.venue||'TBC'}</span></div>
+ <div class="fixture-teams"><div class="fixture-team"><div class="logo">${team(m.home).logo?img(team(m.home).logo):team(m.home).code.slice(0,3)}</div><b>${team(m.home).name}</b></div>
+ <div class="score">${m.hs===null||m.as===null?'VS':m.hs+' — '+m.as}</div><div class="fixture-team"><div class="logo">${team(m.away).logo?img(team(m.away).logo):team(m.away).code.slice(0,3)}</div><b>${team(m.away).name}</b></div></div></div>`).join('')||'<div class="empty">No matches found.</div>';
+}
+function renderTeams(){
+ const q=(document.getElementById('teamSearch')?.value||'').toLowerCase();
+ document.getElementById('teamsGrid').innerHTML=db.teams.filter(t=>t.name.toLowerCase().includes(q)).map(t=>{
+  const p=db.players.filter(x=>x.teamId==t.id),s=standings().find(x=>x.id==t.id);
+  return `<div class="card team-card"><div class="team-head"><div class="logo">${t.logo?img(t.logo):t.code}</div><div><h3>${t.name}</h3><span class="pill">${p.length} players</span></div></div>
+  <p class="muted">${t.manager||'Manager TBC'} • ${t.venue||'Venue TBC'}</p><div class="grid4" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
+  <div><span class="muted">PTS</span><b>${s?.pts||0}</b></div><div><span class="muted">W</span><b>${s?.w||0}</b></div><div><span class="muted">GD</span><b>${s?.gd||0}</b></div></div>
+  <button class="btn small" style="margin-top:12px" onclick="showTeam(${t.id})">Open team page</button></div>`;
+ }).join('')||'<div class="empty">No teams found.</div>';
+}
+function renderPlayers(){
+ const q=(document.getElementById('playerSearch')?.value||'').toLowerCase(),tid=document.getElementById('playerTeamFilter')?.value||'all',pos=document.getElementById('playerPosFilter')?.value||'all';
+ const a=db.players.filter(p=>(p.name+' '+team(p.teamId).name).toLowerCase().includes(q)&&(tid==='all'||p.teamId==tid)&&(pos==='all'||p.pos===pos));
+ document.getElementById('playersGrid').innerHTML=a.map(p=>`<div class="card player-card"><div class="player-head"><div class="avatar">${p.photo?img(p.photo):p.number}</div><div><h3>${p.name}</h3><span class="pill">${p.pos}</span></div></div><p class="muted">${team(p.teamId).name} • #${p.number}</p>
+ <div class="grid4" style="grid-template-columns:repeat(3,1fr);margin-top:12px"><div><span class="muted">Apps</span><b>${p.apps||0}</b></div><div><span class="muted">Goals</span><b>${p.goals||0}</b></div><div><span class="muted">Assists</span><b>${p.assists||0}</b></div></div><button class="btn small" style="margin-top:12px" onclick="showPlayer(${p.id})">View profile</button></div>`).join('')||'<div class="empty">No players found.</div>';
+}
+function renderCups(){
+ document.getElementById('cupsGrid').innerHTML=db.cups.map(c=>`<div class="card cup-card"><div class="eyebrow">${c.season} competition</div><h3>${c.name}</h3><p class="muted">${c.status||'Competition'} ${c.champion?'• Champion: '+team(c.champion).name:''}</p>
+ <div class="bracket">${(c.rounds||[]).map(r=>`<div class="round"><h4>${r.name}</h4>${(r.games||[]).map(g=>`<div class="list-row"><span>${team(g.home).name}</span><b>${g.hs===null?'vs':g.hs+'–'+g.as}</b><span>${team(g.away).name}</span></div>`).join('')||'<div class="muted">No games added.</div>'}</div>`).join('')}</div></div>`).join('')||'<div class="empty">No cups created yet.</div>';
+}
+function renderAwards(){
+ const a=db.awards||{}, p1=player(a.playerOfMonth),p2=player(a.youngPlayer),p3=player(a.playmaker);
+ const autoTop=[...db.players].sort((x,y)=>(y.goals||0)-(x.goals||0))[0];
+ document.getElementById('awardsGrid').innerHTML=[
+  ['🏆','Player of the Month',p1],['🌟','Young Player',p2],['🎯','Playmaker',p3]
+ ].map(x=>`<div class="card award"><div class="award-icon">${x[0]}</div><h3>${x[1]}</h3><b>${x[2]?.name||'Not selected'}</b><p class="muted">${x[2]?team(x[2].teamId).name:'Choose an award winner in Admin.'}</p></div>`).join('');
+ const a2=[...db.players].sort((x,y)=>(y.goals||0)-(x.goals||0)||(y.assists||0)-(x.assists||0));
+ document.getElementById('scorersBody').innerHTML=a2.map((p,i)=>`<tr><td><span class="rank">${i+1}</span> <b>${p.name}</b></td><td>${team(p.teamId).name}</td><td>${p.apps||0}</td><td><b>${p.goals||0}</b></td><td>${p.assists||0}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No statistics.</td></tr>';
+}
+function renderNews(){
+ const q=(document.getElementById('newsSearch')?.value||'').toLowerCase();
+ document.getElementById('newsGrid').innerHTML=[...db.news].filter(n=>(n.title+' '+n.text).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)).map(n=>`<article class="card news-card"><div class="date">${fmtDate(n.date)}</div><h3 style="margin-top:9px">${n.title}</h3><p class="muted">${n.text}</p></article>`).join('')||'<div class="empty">No news found.</div>';
+}
+function showTeam(id){
+ const t=team(id),ps=db.players.filter(p=>p.teamId==id),s=standings().find(x=>x.id==id),matches=db.matches.filter(m=>m.home==id||m.away==id).sort((a,b)=>a.date.localeCompare(b.date));
+ document.getElementById('teamPageContent').innerHTML=`<div class="card profile"><button class="btn small" onclick="go('teams')">← Back to teams</button><div class="profile-hero" style="margin-top:18px"><div class="profile-photo">${t.logo?img(t.logo):t.code}</div><div><div class="eyebrow">Club profile</div><h1 style="margin:4px 0">${t.name}</h1><p class="muted">${t.manager||'Manager TBC'} • ${t.venue||'Venue TBC'}</p></div></div>
+ <div class="grid4" style="margin-top:20px"><div class="card stat"><span class="muted">Points</span><b>${s?.pts||0}</b></div><div class="card stat"><span class="muted">Wins</span><b>${s?.w||0}</b></div><div class="card stat"><span class="muted">Goals</span><b>${s?.gf||0}</b></div><div class="card stat"><span class="muted">Players</span><b>${ps.length}</b></div></div>
+ <div class="section"><h2>Squad</h2><div class="cards">${ps.map(p=>`<div class="card player-card"><div class="player-head"><div class="avatar">${p.photo?img(p.photo):p.number}</div><div><h3>${p.name}</h3><span class="pill">${p.pos}</span></div></div><p class="muted">#${p.number} • ${p.goals||0} goals • ${p.assists||0} assists</p><button class="btn small" onclick="showPlayer(${p.id})">Profile</button></div>`).join('')||'<div class="empty">No players.</div>'}</div></div>
+ <div class="section"><h2>Fixtures & results</h2><div class="fixtures">${matches.map(m=>`<div class="card fixture"><div class="fixture-top"><span>${m.hs===null?'UPCOMING':'FINAL'}</span><span>${fmtDate(m.date)}</span></div><div class="fixture-teams"><div class="fixture-team"><b>${team(m.home).name}</b></div><div class="score">${m.hs===null?'VS':m.hs+' — '+m.as}</div><div class="fixture-team"><b>${team(m.away).name}</b></div></div></div>`).join('')||'<div class="empty">No matches.</div>'}</div></div></div>`;
+ go('teamPage');
+}
+function showPlayer(id){
+ const p=player(id);if(!p)return;const recent=db.matches.filter(m=>m.home==p.teamId||m.away==p.teamId).slice(-4);
+ document.getElementById('playerPageContent').innerHTML=`<div class="card profile"><button class="btn small" onclick="go('players')">← Back to players</button><div class="profile-hero" style="margin-top:18px"><div class="profile-photo">${p.photo?img(p.photo):p.number}</div><div><div class="eyebrow">${p.pos}</div><h1 style="margin:4px 0">${p.name}</h1><p class="muted">${team(p.teamId).name} • Squad #${p.number}</p></div></div>
+ <div class="grid4" style="margin-top:20px"><div class="card stat"><span class="muted">Appearances</span><b>${p.apps||0}</b></div><div class="card stat"><span class="muted">Goals</span><b>${p.goals||0}</b></div><div class="card stat"><span class="muted">Assists</span><b>${p.assists||0}</b></div><div class="card stat"><span class="muted">Cards</span><b>${p.cards||0}</b></div></div>
+ <div class="section"><div class="detail-grid"><div class="card stat"><span class="muted">Position</span><b>${p.pos}</b><p class="muted">Part of ${team(p.teamId).name}'s squad.</p></div><div class="card stat"><span class="muted">Current award status</span><b>${db.awards?.playerOfMonth==p.id?'Player of the Month':''||'—'}</b><p class="muted">Awards are managed from Admin.</p></div></div></div></div>`;
+ go('playerPage');
+}
+
+async function sha256(text){const data=new TextEncoder().encode(text);const buf=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function randomSalt(){const a=new Uint8Array(16);crypto.getRandomValues(a);return btoa(String.fromCharCode(...a))}
+function sessionValid(){try{const s=JSON.parse(sessionStorage.getItem(SESSION));return s&&s.expires>Date.now()}catch(e){return false}}
+function isLocked(){return +(localStorage.getItem('ohs-login-lock')||0)>Date.now()}
+function setupAdmin(){
+ document.getElementById('adminLogin').innerHTML=`<div class="lock"><div class="eyebrow">First-time secure setup</div><h3>Create the admin password</h3><p class="security-note">The password is not stored as plain text. This prototype stores a salted SHA-256 verifier in browser storage, limits login attempts and expires admin sessions. For a public deployment, move authentication to a server.</p>
+ <form class="form" onsubmit="createAdmin(event)" style="max-width:430px"><input id="newPass" type="password" minlength="10" placeholder="Create a strong password (10+ characters)" required><input id="newPass2" type="password" minlength="10" placeholder="Repeat password" required><button class="btn primary">Create secure admin</button></form></div>`;
+}
+async function createAdmin(e){e.preventDefault();const a=document.getElementById('newPass').value,b=document.getElementById('newPass2').value;if(a!==b)return toast('Passwords do not match');if(a.length<10)return toast('Use at least 10 characters');db.settings.adminSalt=randomSalt();db.settings.adminHash=await sha256(db.settings.adminSalt+':'+a);db.settings.setupComplete=true;saveDB();toast('Admin account created');}
+function adminLoginUI(){
+ if(!db.settings.setupComplete){setupAdmin();return}
+ if(sessionValid()){renderAdminApp();return}
+ document.getElementById('adminLogin').innerHTML=`<div class="lock"><div class="eyebrow">Secure admin access</div><h3>Sign in</h3><p class="security-note">Sessions expire automatically. Five failed attempts trigger a temporary lockout.</p><form class="form" onsubmit="adminLogin(event)" style="max-width:380px"><input id="adminPassword" type="password" placeholder="Admin password" required><button class="btn primary">Sign in</button></form></div>`;
+}
+async function adminLogin(e){
+ e.preventDefault();if(isLocked())return toast('Login locked temporarily');
+ const pass=document.getElementById('adminPassword').value,hash=await sha256(db.settings.adminSalt+':'+pass),attempts=+(localStorage.getItem('ohs-login-attempts')||0);
+ if(hash!==db.settings.adminHash){const n=attempts+1;localStorage.setItem('ohs-login-attempts',n);if(n>=5){localStorage.setItem('ohs-login-lock',Date.now()+300000);localStorage.removeItem('ohs-login-attempts');return toast('Too many attempts — locked for 5 minutes')}return toast(`Incorrect password • ${5-n} attempts left`)}
+ localStorage.removeItem('ohs-login-attempts');const expires=Date.now()+30*60*1000;sessionStorage.setItem(SESSION,JSON.stringify({expires,token:crypto.randomUUID()}));renderAdminApp();toast('Signed in securely');
+}
+function adminLogout(){sessionStorage.removeItem(SESSION);adminLoginUI();toast('Signed out')}
+function renderAdminApp(){
+ if(!sessionValid()){adminLoginUI();return}
+ document.getElementById('adminLogin').innerHTML='';
+ const root=document.getElementById('adminApp');root.classList.remove('hidden');
+ root.innerHTML=`<div class="admin-shell">
+ <div class="admin-top"><div><div class="eyebrow">Control centre</div><h3>League operations</h3><p class="muted">Edit public data, competitions, awards, branding and backups.</p></div><button class="btn danger small" onclick="adminLogout()">Log out</button></div>
+ <div class="tabs"><button class="tab active" data-admin="dashboard">Dashboard</button><button class="tab" data-admin="players">Players</button><button class="tab" data-admin="teams">Teams</button><button class="tab" data-admin="matches">Matches</button><button class="tab" data-admin="cups">Cups</button><button class="tab" data-admin="news">News</button><button class="tab" data-admin="awards">Awards</button><button class="tab" data-admin="data">Data & Security</button></div>
+ <div id="adminContent"></div></div>`;
+ root.querySelectorAll('[data-admin]').forEach(b=>b.onclick=()=>openAdminSection(b.dataset.admin));
+ openAdminSection('dashboard');
+}
+function openAdminSection(section){
+ document.querySelectorAll('[data-admin]').forEach(b=>b.classList.toggle('active',b.dataset.admin===section));
+ const c=document.getElementById('adminContent');if(!c)return;
+ if(section==='dashboard')c.innerHTML=`<div class="admin-overview">${[['Teams',db.teams.length],['Players',db.players.length],['Matches',db.matches.length],['Cups',db.cups.length]].map(x=>`<div class="admin-kpi"><span class="label">${x[0]}</span><span class="value">${x[1]}</span></div>`).join('')}</div>
+ <div class="admin-layout" style="margin-top:14px"><div class="admin-card"><h4>Recent activity</h4><div class="admin-activity">${[...db.news].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(n=>`<div class="activity"><span>📰</span><div><b>${n.title}</b><small class="muted">${fmtDate(n.date)}</small></div></div>`).join('')||'<div class="empty">No activity.</div>'}</div></div>
+ <div class="admin-card"><h4>Quick actions</h4><div class="quick-grid"><button class="quick" onclick="openAdminSection('players')">＋ Player</button><button class="quick" onclick="openAdminSection('matches')">＋ Match</button><button class="quick" onclick="openAdminSection('news')">＋ News</button><button class="quick" onclick="openAdminSection('cups')">＋ Cup</button></div></div></div>`;
+ if(section==='players')c.innerHTML=playerAdminHTML();
+ if(section==='teams')c.innerHTML=teamAdminHTML();
+ if(section==='matches')c.innerHTML=matchAdminHTML();
+ if(section==='cups')c.innerHTML=cupAdminHTML();
+ if(section==='news')c.innerHTML=newsAdminHTML();
+ if(section==='awards')c.innerHTML=awardAdminHTML();
+ if(section==='data')c.innerHTML=dataAdminHTML();
+ bindAdminForms(section);
+}
+function playerAdminHTML(){return `<div class="admin-card"><h4>Add / edit player</h4><p class="muted">Profiles support photos, position, squad number and statistics.</p><form id="playerForm" class="form"><input type="hidden" id="editPlayerId"><div class="form-grid"><div><label>Name</label><input id="aPlayerName" required></div><div><label>Team</label><select id="aPlayerTeam">${db.teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select></div><div><label>Position</label><select id="aPlayerPos"><option>Goalkeeper</option><option>Defender</option><option>Midfielder</option><option>Forward</option></select></div><div><label>Number</label><input id="aPlayerNumber" type="number" min="1" max="99" required></div><div><label>Appearances</label><input id="aPlayerApps" type="number" min="0" value="0"></div><div><label>Goals</label><input id="aPlayerGoals" type="number" min="0" value="0"></div><div><label>Assists</label><input id="aPlayerAssists" type="number" min="0" value="0"></div><div><label>Cards</label><input id="aPlayerCards" type="number" min="0" value="0"></div></div><label>Player photo</label><input id="aPlayerPhoto" type="file" accept="image/*"><div class="actions"><button class="btn primary">Save player</button><button type="button" class="btn" onclick="resetPlayerForm()">Clear</button></div></form></div><div class="list">${db.players.map(p=>`<div class="list-row"><span><b>${p.name}</b><small class="muted"> • ${team(p.teamId).name} • ${p.goals||0} goals</small></span><span class="row-actions"><button class="btn small" onclick="editPlayer(${p.id})">Edit</button><button class="btn small danger" onclick="deletePlayer(${p.id})">Delete</button></span></div>`).join('')}</div>`}
+function teamAdminHTML(){return `<div class="admin-card"><h4>Add / edit team</h4><form id="teamForm" class="form"><input type="hidden" id="editTeamId"><div class="form-grid"><div><label>Team name</label><input id="aTeamName" required></div><div><label>Code</label><input id="aTeamCode" maxlength="4" required></div><div><label>Manager</label><input id="aTeamManager"></div><div><label>Venue</label><input id="aTeamVenue"></div></div><label>Team logo</label><input id="aTeamLogo" type="file" accept="image/*"><button class="btn primary">Save team</button></form></div><div class="list">${db.teams.map(t=>`<div class="list-row"><span><b>${t.name}</b><small class="muted"> • ${t.manager||'No manager'} • ${t.venue||'No venue'}</small></span><span class="row-actions"><button class="btn small" onclick="editTeam(${t.id})">Edit</button><button class="btn small danger" onclick="deleteTeam(${t.id})">Delete</button></span></div>`).join('')}</div>`}
+function matchAdminHTML(){return `<div class="admin-card"><h4>Add match / result</h4><form id="matchForm" class="form"><input type="hidden" id="editMatchId"><div class="form-grid"><div><label>Home</label><select id="aHome">${db.teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select></div><div><label>Away</label><select id="aAway">${db.teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select></div><div><label>Date</label><input id="aDate" type="date" required></div><div><label>Venue</label><input id="aVenue"></div><div><label>Home score</label><input id="aHS" type="number" min="0"></div><div><label>Away score</label><input id="aAS" type="number" min="0"></div></div><button class="btn primary">Save match</button></form></div><div class="list">${db.matches.map(m=>`<div class="list-row"><span><b>${team(m.home).name} ${m.hs===null?'vs':m.hs+'–'+m.as} ${team(m.away).name}</b><small class="muted"> • ${fmtDate(m.date)}</small></span><span class="row-actions"><button class="btn small" onclick="editMatch(${m.id})">Edit</button><button class="btn small danger" onclick="deleteMatch(${m.id})">Delete</button></span></div>`).join('')}</div>`}
+function cupAdminHTML(){return `<div class="admin-card"><h4>Create tournament / cup</h4><form id="cupForm" class="form"><div class="form-grid"><div><label>Cup name</label><input id="aCupName" required></div><div><label>Season</label><input id="aCupSeason" value="2026" required></div><div><label>Status</label><input id="aCupStatus" value="Group stage"></div><div><label>Champion team</label><select id="aCupChampion"><option value="">Not decided</option>${db.teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select></div></div><button class="btn gold">Create cup</button></form></div><div class="list">${db.cups.map(c=>`<div class="list-row"><span><b>${c.name}</b><small class="muted"> • ${c.season} • ${c.status}</small></span><button class="btn small danger" onclick="deleteCup(${c.id})">Delete</button></div>`).join('')}</div>`}
+function newsAdminHTML(){return `<div class="admin-card"><h4>Publish / edit news</h4><form id="newsForm" class="form"><input type="hidden" id="editNewsId"><div><label>Headline</label><input id="aNewsTitle" required></div><div><label>Article</label><textarea id="aNewsText" required></textarea></div><div><label>Cover image</label><input id="aNewsImage" type="file" accept="image/*"></div><button class="btn primary">Publish article</button></form></div><div class="list">${db.news.map(n=>`<div class="list-row"><span><b>${n.title}</b><small class="muted"> • ${fmtDate(n.date)}</small></span><span class="row-actions"><button class="btn small" onclick="editNews(${n.id})">Edit</button><button class="btn small danger" onclick="deleteNews(${n.id})">Delete</button></span></div>`).join('')}</div>`}
+function awardAdminHTML(){return `<div class="admin-card"><h4>Manage awards</h4><form id="awardForm" class="form"><div class="form-grid"><div><label>Player of the Month</label><select id="awardPOM"><option value="">Not selected</option>${db.players.map(p=>`<option value="${p.id}" ${db.awards.playerOfMonth==p.id?'selected':''}>${p.name}</option>`).join('')}</select></div><div><label>Young Player</label><select id="awardYoung"><option value="">Not selected</option>${db.players.map(p=>`<option value="${p.id}" ${db.awards.youngPlayer==p.id?'selected':''}>${p.name}</option>`).join('')}</select></div><div><label>Playmaker</label><select id="awardPlay"><option value="">Not selected</option>${db.players.map(p=>`<option value="${p.id}" ${db.awards.playmaker==p.id?'selected':''}>${p.name}</option>`).join('')}</select></div></div><button class="btn gold">Save awards</button></form></div>`}
+function dataAdminHTML(){return `<div class="admin-card"><h4>Data & security</h4><p class="security-note">Local changes are saved immediately. Configure online storage below to share league data between devices after the website is published.</p><div class="actions"><button class="btn primary" onclick="exportData()">Export backup</button><label class="btn">Import backup<input id="importFile" type="file" accept=".json" hidden></label><button class="btn danger" onclick="resetEverything()">Reset league data</button></div><div class="section"><h4>Online storage</h4><p class="muted">Recommended: Supabase. Your public website can save league data to one shared online database. The admin password hash is never uploaded by this page.</p><form id="onlineForm" class="form"><label>Supabase project URL</label><input id="onlineUrl" type="url" placeholder="https://your-project.supabase.co" value="${db.settings.onlineUrl||''}"><label>Supabase anon/publishable key</label><input id="onlineKey" type="password" placeholder="Paste your public anon/publishable key" value="${db.settings.onlineKey||''}"><label class="check"><input id="onlineAuto" type="checkbox" ${db.settings.onlineAuto?'checked':''}> Automatically save online after admin changes</label><div class="actions"><button class="btn primary" type="submit">Save online settings</button><button class="btn gold" type="button" onclick="syncToCloud()">Save current data online</button><button class="btn" type="button" onclick="loadFromCloud()">Load online data</button></div></form><p class="security-note">Last online sync: ${localStorage.getItem('ohs-last-online-sync')?fmtDateTime(localStorage.getItem('ohs-last-online-sync')):'Never'}</p><details><summary>Supabase table setup</summary><pre class="codebox">create table public.league_data (id bigint primary key, data jsonb not null, updated_at timestamptz default now());</pre><p class="muted">Then enable Row Level Security and create policies that allow the intended website users to SELECT and INSERT/UPDATE row id 1. For a public site, use Supabase Auth or an Edge Function for real access control rather than exposing unrestricted write policies.</p></details></div><div class="section"><h4>Change admin password</h4><form class="form" onsubmit="changePassword(event)" style="max-width:430px"><input id="oldAdminPass" type="password" placeholder="Current password" required><input id="changePass1" type="password" minlength="10" placeholder="New password (10+ characters)" required><input id="changePass2" type="password" minlength="10" placeholder="Repeat new password" required><button class="btn primary">Change password</button></form></div></div>`}
+function bindAdminForms(section){
+ if(section==='players')document.getElementById('playerForm').onsubmit=savePlayer;
+ if(section==='teams')document.getElementById('teamForm').onsubmit=saveTeam;
+ if(section==='matches')document.getElementById('matchForm').onsubmit=saveMatch;
+ if(section==='cups')document.getElementById('cupForm').onsubmit=saveCup;
+ if(section==='news')document.getElementById('newsForm').onsubmit=saveNews;
+ if(section==='awards')document.getElementById('awardForm').onsubmit=saveAwards;
+ if(section==='data'){const f=document.getElementById('importFile');if(f)f.onchange=importData;const of=document.getElementById('onlineForm');if(of)of.onsubmit=e=>{e.preventDefault();db.settings.onlineUrl=document.getElementById('onlineUrl').value.trim().replace(/\/$/,'');db.settings.onlineKey=document.getElementById('onlineKey').value.trim();db.settings.onlineAuto=document.getElementById('onlineAuto').checked;saveDB('Online settings saved',false)}}
+}
+function resetPlayerForm(){openAdminSection('players')}
+function editPlayer(id){openAdminSection('players');setTimeout(()=>{const p=player(id);document.getElementById('editPlayerId').value=p.id;document.getElementById('aPlayerName').value=p.name;document.getElementById('aPlayerTeam').value=p.teamId;document.getElementById('aPlayerPos').value=p.pos;document.getElementById('aPlayerNumber').value=p.number;document.getElementById('aPlayerApps').value=p.apps||0;document.getElementById('aPlayerGoals').value=p.goals||0;document.getElementById('aPlayerAssists').value=p.assists||0;document.getElementById('aPlayerCards').value=p.cards||0},0)}
+async function savePlayer(e){e.preventDefault();const id=+editPlayerId.value,photo=await readImage(document.getElementById('aPlayerPhoto').files[0]);const obj={name:aPlayerName.value.trim(),teamId:+aPlayerTeam.value,pos:aPlayerPos.value,number:+aPlayerNumber.value,apps:+aPlayerApps.value||0,goals:+aPlayerGoals.value||0,assists:+aPlayerAssists.value||0,cards:+aPlayerCards.value||0};if(id){const p=player(id);Object.assign(p,obj);if(photo)p.photo=photo}else db.players.push(Object.assign({id:nextId(db.players),photo:photo},obj));saveDB();openAdminSection('players')}
+function editTeam(id){openAdminSection('teams');setTimeout(()=>{const t=team(id);editTeamId.value=t.id;aTeamName.value=t.name;aTeamCode.value=t.code;aTeamManager.value=t.manager||'';aTeamVenue.value=t.venue||''},0)}
+async function saveTeam(e){e.preventDefault();const id=+editTeamId.value,logo=await readImage(aTeamLogo.files[0]),obj={name:aTeamName.value.trim(),code:aTeamCode.value.trim().toUpperCase(),manager:aTeamManager.value.trim(),venue:aTeamVenue.value.trim()};if(id){const t=team(id);Object.assign(t,obj);if(logo)t.logo=logo}else db.teams.push(Object.assign({id:nextId(db.teams),logo},obj));saveDB();openAdminSection('teams')}
+function editMatch(id){openAdminSection('matches');setTimeout(()=>{const m=db.matches.find(x=>x.id==id);editMatchId.value=m.id;aHome.value=m.home;aAway.value=m.away;aDate.value=m.date;aVenue.value=m.venue||'';aHS.value=m.hs??'';aAS.value=m.as??''},0)}
+function saveMatch(e){e.preventDefault();if(aHome.value===aAway.value)return toast('Choose different teams');const id=+editMatchId.value,obj={date:aDate.value,home:+aHome.value,away:+aAway.value,venue:aVenue.value.trim(),hs:aHS.value===''?null:+aHS.value,as:aAS.value===''?null:+aAS.value};if(id)Object.assign(db.matches.find(x=>x.id==id),obj);else db.matches.push(Object.assign({id:nextId(db.matches)},obj));saveDB();openAdminSection('matches')}
+function saveCup(e){e.preventDefault();db.cups.push({id:nextId(db.cups),name:aCupName.value.trim(),season:aCupSeason.value.trim(),status:aCupStatus.value.trim(),champion:aCupChampion.value?+aCupChampion.value:'',teams:db.teams.map(t=>t.id),rounds:[{name:'Quarter-finals',games:[]},{name:'Semi-finals',games:[]},{name:'Final',games:[]}]});saveDB();openAdminSection('cups')}
+function editNews(id){openAdminSection('news');setTimeout(()=>{const n=db.news.find(x=>x.id==id);editNewsId.value=n.id;aNewsTitle.value=n.title;aNewsText.value=n.text},0)}
+async function saveNews(e){e.preventDefault();const id=+editNewsId.value,image=await readImage(aNewsImage.files[0]),obj={title:aNewsTitle.value.trim(),text:aNewsText.value.trim(),date:new Date().toISOString().slice(0,10)};if(id){const n=db.news.find(x=>x.id==id);Object.assign(n,obj);if(image)n.image=image}else db.news.push(Object.assign({id:nextId(db.news),image},obj));saveDB();openAdminSection('news')}
+function saveAwards(e){e.preventDefault();db.awards={playerOfMonth:+awardPOM.value||'',youngPlayer:+awardYoung.value||'',playmaker:+awardPlay.value||''};saveDB();openAdminSection('awards')}
+function deletePlayer(id){if(confirm('Delete this player?')){db.players=db.players.filter(p=>p.id!==id);saveDB();openAdminSection('players')}}
+function deleteTeam(id){if(confirm('Delete team, players and matches linked to it?')){db.teams=db.teams.filter(t=>t.id!==id);db.players=db.players.filter(p=>p.teamId!==id);db.matches=db.matches.filter(m=>m.home!==id&&m.away!==id);saveDB();openAdminSection('teams')}}
+function deleteMatch(id){db.matches=db.matches.filter(m=>m.id!==id);saveDB();openAdminSection('matches')}
+function deleteCup(id){db.cups=db.cups.filter(c=>c.id!==id);saveDB();openAdminSection('cups')}
+function deleteNews(id){db.news=db.news.filter(n=>n.id!==id);saveDB();openAdminSection('news')}
+
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ohs-football-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.teams||!x.players||!x.matches)throw Error();db=x;saveDB();toast('Backup imported');openAdminSection('data')}catch(err){toast('Invalid backup file')}};r.readAsText(f)}
+async function changePassword(e){e.preventDefault();if(changePass1.value!==changePass2.value)return toast('New passwords do not match');if(changePass1.value.length<10)return toast('Use at least 10 characters');const old=await sha256(db.settings.adminSalt+':'+oldAdminPass.value);if(old!==db.settings.adminHash)return toast('Current password is incorrect');db.settings.adminSalt=randomSalt();db.settings.adminHash=await sha256(db.settings.adminSalt+':'+changePass1.value);saveDB();toast('Password changed');}
+function resetEverything(){if(confirm('Reset all league data and remove the admin account?')){localStorage.removeItem(KEY);sessionStorage.removeItem(SESSION);db=clone(initial);adminLoginUI();renderAll();toast('League reset')}}
+function renderAdmin(){if(document.getElementById('adminApp').classList.contains('hidden')||!sessionValid())return}
+function renderAll(){
+ renderBranding();renderHero();renderHome();renderStandings();renderMatchFilters();renderMatches();renderTeams();renderPlayers();renderCups();renderAwards();renderNews();
+ adminLoginUI();
+}
+['matchSearch','matchStatus','matchTeam'].forEach(id=>document.getElementById(id).addEventListener('input',renderMatches));
+['playerSearch','playerTeamFilter','playerPosFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderPlayers));
+document.getElementById('teamSearch').addEventListener('input',renderTeams);document.getElementById('newsSearch').addEventListener('input',renderNews);
+initNav();renderAll();
+setInterval(()=>{if(sessionValid()&&document.getElementById('adminApp')&&!document.getElementById('adminApp').classList.contains('hidden'))renderAdminApp()},60000);
+</script>
+<div style="position:fixed;left:10px;bottom:8px;z-index:20;font-size:9px;color:rgba(255,255,255,.42);pointer-events:none">Background photo: Christopher Johnson / Wikimedia Commons · CC BY-SA 2.0</div>
+</body>
+</html>
